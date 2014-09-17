@@ -6,9 +6,6 @@
 xcode-select --install
 ```
 
-#### _Optional:_ Install Macvim
-
-Mac OS X comes with Vim but if you want a GUI, you can download Macvim at https://code.google.com/p/macvim/downloads/list
 
 #### Install the JDK
 
@@ -41,8 +38,12 @@ cd txbits/
 ./txbits.sh compile
 ./txbits.sh gen-idea
 ```
-* You can use "./txbits.sh run" to start the exchange and access it at http://localhost:9000/
+* You can use `./txbits.sh run` to start the exchange and access it at `http://localhost:9000/`
 * The first time you run, a webpage will ask you to apply a database evolution, click apply to initialize it
+
+#### _Optional:_ Install Macvim
+
+Mac OS X comes with Vim but if you want a GUI, you can download Macvim at https://code.google.com/p/macvim/downloads/list
 
 #### Install IntelliJ IDEA
 
