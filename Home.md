@@ -4,7 +4,7 @@ A work in progress... check back soon for more documentation.
 
 [Xubuntu Development Environment](../wiki/Xubuntu-Development-Environment)
 
-[Mac OS X Development Environment](../wiki/Mac-OS-X-Development-Environmentt)
+[Mac OS X Development Environment](../wiki/Mac-OS-X-Development-Environment)
 
 ## For contributors
 
