@@ -31,3 +31,7 @@ Private key backup needs to be done separately from the txbits system, but here 
 1. Set up a cron job to send the keys to tarsnap's servers
 
   TODO
+
+  ```
+  tarsnap --keyfile /root/tarsnap_writeonly.key --cachedir /root/tarsnap_cache/ -c -f txbits_$(date +%s) /root/.bitcoind/wallet.dat /root/.litecoind/wallet.dat
+  ```
