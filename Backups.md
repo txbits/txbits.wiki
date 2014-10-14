@@ -37,8 +37,8 @@ The only currently supported backup method is Tarsnap. More will be added if the
     enabled=true
     type=tarsnap
     tarsnap {
-      keyfile: ./misc/tarsnap.key
-      cachedir: ./misc/tarsnapcache/
+      keyfile_path: ./misc/tarsnap.key
+      cache_path: ./misc/tarsnapcache/
       archive_name_prefix: txbits_
     }
   }
