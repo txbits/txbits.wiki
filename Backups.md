@@ -4,7 +4,7 @@
 
 # Key Backups
 
-The only currently supported backup method is Tarsnap. More will be added if there is demand. 
+Private key backup needs to be done separately from the txbits system, but here are some tips for how to do it with tarsnap.
 
 ## Setting up Tarsnap
 
@@ -28,18 +28,6 @@ The only currently supported backup method is Tarsnap. More will be added if the
 
   [1]  This doesn't reduce security significantly because the key should be protected by file system permissions. If someone has the ability to read your app's private files, they would have the ability to read the passphrase anyway.
 
-1. Configure your server
+1. Set up a cron job to send the keys to tarsnap's servers
 
-  Edit these lines in your config:
-
-  ```
-  wallet_backup {
-    enabled=true
-    type=tarsnap
-    tarsnap {
-      keyfile_path: ./misc/tarsnap.key
-      cache_path: ./misc/tarsnapcache/
-      archive_name_prefix: txbits_
-    }
-  }
-  ```
+  TODO
