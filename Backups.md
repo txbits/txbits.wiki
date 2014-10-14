@@ -20,13 +20,13 @@ Private key backup needs to be done separately from the txbits system, but here 
 
 1. Generate write-only keys for your server
 
-  The use of a passphrase is not supported [1]. Here's how to generate keys for your app. Run this from the root of the txbits play application as the same user that the app will run under.
+  You need a key without a passphrase and with only write access. [1]. Here's how to generate such a key.
 
   ```
-  tarsnap-keymgmt --outkeyfile ./misc/tarsnap.key -w ~/secret_place/tarsnap_master.key
+  tarsnap-keymgmt --outkeyfile /root/tarsnap_writeonly.key -w ~/secret_place/tarsnap_master.key
   ```
 
-  [1]  This doesn't reduce security significantly because the key should be protected by file system permissions. If someone has the ability to read your app's private files, they would have the ability to read the passphrase anyway.
+  [1]  This doesn't reduce security significantly because the key should be protected by file system permissions.
 
 1. Set up a cron job to send the keys to tarsnap's servers
 
