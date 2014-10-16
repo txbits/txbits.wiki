@@ -1,25 +1,25 @@
 # Key Backups
 
-Private key backup needs to be done outside the txbits software, but here are some tips for how to do it with tarsnap.
+Private key backup needs to be done outside the TxBits software, but here are some tips for how to do it with Tarsnap.
 
 ## Setting up Tarsnap
 
-1. Register on the tarsnap website
+1. Register on the Tarsnap website
 
 1. Generate master read/write keys for each of your currencies
 
   You can use `--passphrased` if you want to secure the key better. Print this one out and put it in a safe or under your bed.
 
   ```
-  tarsnap-keygen --keyfile ~/secret_place/tarsnap_master.key --user me@example.com --machine txbits
+  tarsnap-keygen --keyfile ~/secret_place/bitcoin_master.key --user me@example.com --machine txbits
   ```
 
-1. Generate write-only keys for your server
+1. Generate write-only keys for each of your wallets
 
   You need a key without a passphrase and with only write access. [1]. Here's how to generate such a key.
 
   ```
-  tarsnap-keymgmt --outkeyfile /root/tarsnap_writeonly.key -w ~/secret_place/tarsnap_master.key
+  tarsnap-keymgmt --outkeyfile /root/litecoin_writeonly.key -w ~/secret_place/litecoin_master.key
   ```
 
   [1]  This doesn't reduce security significantly because the key should be protected by file system permissions.
