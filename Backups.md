@@ -26,7 +26,7 @@ Private key backup needs to be done outside the txbits software, but here are so
 
 1. (optional) Configure your wallets to automatically create backups when new private keys are generated
 
-Add these values in your Play config:
+  Add these values in your Play config:
 
   ```
   wallet.bitcoin.node.0.backupPath="/abs/path/to/file"
