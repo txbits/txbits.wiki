@@ -1,16 +1,12 @@
-# Work in process; this is not actually true yet
-
-***
-
 # Key Backups
 
-Private key backup needs to be done separately from the txbits system, but here are some tips for how to do it with tarsnap.
+Private key backup needs to be done outside the txbits software, but here are some tips for how to do it with tarsnap.
 
 ## Setting up Tarsnap
 
 1. Register on the tarsnap website
 
-1. Generate master read/write keys for your backups
+1. Generate master read/write keys for each of your currencies
 
   You can use `--passphrased` if you want to secure the key better. Print this one out and put it in a safe or under your bed.
 
@@ -28,10 +24,20 @@ Private key backup needs to be done separately from the txbits system, but here 
 
   [1]  This doesn't reduce security significantly because the key should be protected by file system permissions.
 
-1. Set up a cron job to send the keys to tarsnap's servers
+1. (optional) Configure your wallets to automatically create backups when new private keys are generated
 
-  TODO
+Add these values in your Play config:
 
   ```
-  tarsnap --keyfile /root/tarsnap_writeonly.key --cachedir /root/tarsnap_cache/ -c -f txbits_$(date +%s) /root/.bitcoind/wallet.dat /root/.litecoind/wallet.dat
+  wallet.bitcoin.node.0.backupPath="/abs/path/to/file"
+  wallet.litecoin.node.0.backupPath="/abs/path/to/file"
+  # etc...
+  ```
+
+1. Set up a cron job to send the backups to tarsnap's servers
+
+  This is what our crontab entry looks like:
+
+  ```
+  * * * * * stat /opt/bitcoin/backup.dat && /usr/local/bin/tarsnap --keyfile /opt/bitcoin/tarsnap.key --cachedir /opt/bitcoin/tarsnapcache -c -f txbits-bitcoin-$(/bin/date +\%s) /opt/bitcoin/backup.dat; rm /opt/bitcoin/backup.dat
   ```
