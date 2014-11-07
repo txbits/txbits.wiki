@@ -77,7 +77,7 @@ At this point all transaction history will be public, and there's nothing that c
 
 The same layers as before apply (except layer 4 maybe), plus one extra layer:
 
-### Layer 5 - Database to wallet server
+### Layer 5 - database to wallet server
 
 The database should not be allowed to connect to the wallet directly. This means that in order to attack the wallet from the database, you have to wait for the wallet to connect to you. This kind of attack might lead to taking the website offline if it's not done carefully. It would have to exploit some flaw in the postgres JDBC driver that leads to remote code execution on the client side.
 
