@@ -15,7 +15,7 @@ Before we talk about how we are securing our data, we need to mention what we ar
 There are a few main categories of attack vectors:
 
 1. Attack on the users (malware, etc.)
-2. Attack through the web application (SQLi, RCE, XSS) 
+2. Attack through the web application (SQLi, RCE, XSS)
 3. Attack through the admin interface (openssh vulnerabilities, default passwords, etc.)
 4. Attack through the hosting provider (if on a VPS)
 5. Physical attack (if on a dedicated server in a colo)
@@ -34,7 +34,7 @@ The security of the exchange consists of several layers.
 Let me draw you a picture of how the three main parts connect:
 
 ```
-|frontend| -> |database| <- |wallet|
+|frontend| -> |database| <- |wallet| -> *the clooouuud*
 ```
 
 The arrows show the direction of network connections.
@@ -71,6 +71,22 @@ Passwords are hashed and salted with a slow hashing function. In the event of a 
 
 The email list can be abused by the attackers to send phishing attacks. This is up to the administrator to protect against. DKIM, SPF, PGP and pain-text-only emails can help with this.
 
+At this point all transaction history will be public, and there's nothing that can be done to prevent this other than archiving older history and removing it from the server. We don't currently have an easy way to do this, but it can be implemented.
+
 ## Attacking the private keys (asset 1)
 
+The same layers as before apply (except layer 4 maybe), plus one extra layer:
+
+### Layer 5 - Database to wallet server
+
+The database should not be allowed to connect to the wallet directly. This means that in order to attack the wallet from the database, you have to wait for the wallet to connect to you. This kind of attack might lead to taking the website offline if it's not done carefully. It would have to exploit some flaw in the postgres JDBC driver that leads to remote code execution on the client side.
+
+We expect this to be hard to do, but you never know... That's why we have layers.
+
 ## Online attacks from the frontend (assets 1, 2 and 3)
+
+TODO: Write about this... This is the biggest exposure
+
+## Attacks on *coind (asset 1)
+
+Cryptocoin wallets only ever connect out to the Internet and should be firewalled off from receiving any incoming connections. As an extra layer of precaution, the administrator could specify a small list of nodes that their wallets are allowed to connect out to. This minimizes the exposure in case of a catastrophic bug being found in a coin's software.
