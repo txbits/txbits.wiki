@@ -25,7 +25,7 @@ In this document we are concerned with number 1 and 2 only. The rest is up whoev
 
 # Defending the user (attack vector 1)
 
-TODO: describe two factor auth, session expiry, password policy
+TODO: describe two factor auth, password policy, proper password reset mechanisms and session management
 
 # Defending the servers (attack vector 2)
 
@@ -44,6 +44,24 @@ As you can see, the actual crypto coins are stored far away from the frontend so
 We will look at how our defense works in terms of what it would take to get to our main assets. 
 
 ## Attacking the user database (assets 2 and 3)
+
+### Layer 1 - remote code execution / SQL injection
+
+We have no way to prevent developers from concatenating unsafe strings into SQL statements, but our standard way of constructing SQL queries makes that very difficult. The probability of having a SQL injection vulnerability is negligible.
+
+We use Play, which has not been battle tested as extensively as some other web frameworks, so it's entirely possible that someone finds a remote code execution vulnerability in it, but I would still say the chances are low.
+
+### Layer 2 - root on the frontend
+
+Regular linux system permissions should prevent an attacker from gaining root after they've exploited the frontend. It's up to the system administrator to make sure this is hard.
+
+### Layer 3 - database admin
+
+The attacker may not need to go through layer 2 to get here, but they need to get here before they can get to the user data.
+
+The database user used to talk to the database does not have permissions to access user passwords or account history directly. Passwords are hashed and salted with a slow hashing function.
+
+TODO: make sure that the database user can't just open a shell on the database server and do anything they want
 
 ## Attacking the private keys (asset 1)
 
