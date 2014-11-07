@@ -33,8 +33,9 @@ The security of the exchange consists of several layers.
 
 Let me draw you a picture of how the three main parts connect:
 
- ________      ________      ______
+```
 |frontend| -> |database| <- |wallet|
+```
 
 The arrows show the direction of network connections.
 
