@@ -1,6 +1,6 @@
 # Overview
 
-To a large extent, the security of the whole system will depend on how it's deployed, how it's integrated with other systems and how well it's monitored and maintained. That's why every deployment of txbits will have different levels of security. Later on we are going to publish some information that is designed to help set up the exchange securely.
+To a large extent, the security of the whole system will depend on how it's deployed, how it's integrated with other systems and how well it's monitored and maintained. That's why every deployment of txbits will have different levels of security. Later on we are going to publish some information that is designed to help set up the exchange securely. For now, this document is a good overview of what needs to be considered when thinking about the security of the exchange.
 
 ## Assets
 
