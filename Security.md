@@ -14,7 +14,7 @@ Before we talk about how we are securing our data, we need to mention what we ar
 
 There are a few main categories of attack vectors:
 
-1. Attack on the users (malware, etc.)
+1. Attack on the users (malware, phishing, MITM attacks)
 2. Attack through the web application (SQLi, RCE, XSS)
 3. Attack through the admin interface (openssh vulnerabilities, default passwords, etc.)
 4. Attack through the hosting provider (if on a VPS)
@@ -25,7 +25,7 @@ In this document we are concerned with number 1 and 2 only. The rest is up whoev
 
 # Defending the user (attack vector 1)
 
-TODO: describe two factor auth, password policy, proper password reset mechanisms and session management
+TODO: describe two factor auth, password policy, proper password reset mechanisms and session management, tls
 
 # Defending the servers (attack vector 2)
 
