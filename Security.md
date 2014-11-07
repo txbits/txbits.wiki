@@ -34,7 +34,7 @@ The security of the exchange consists of several layers.
 Let me draw you a picture of how the three main parts connect:
 
 ```
-|frontend| -> |database| <- |wallet| -> *the clooouuud*
+|h4x0r/user| -> |frontend| -> |database| <- |wallet| -> *the clooouuud*
 ```
 
 The arrows show the direction of network connections.
