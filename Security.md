@@ -51,7 +51,9 @@ We have no way to prevent developers from concatenating unsafe strings into SQL 
 
 We use Play, which has not been battle tested as extensively as some other web frameworks, so it's entirely possible that someone finds a remote code execution vulnerability in it, but I would still say the chances are low.
 
-### Layer 2 - root on the frontend
+### Layer 2 (optional) - root on the frontend
+
+Some attacks on postgres may require root privileges on the frontend machine in order to craft raw packets. This is why this layer may or may not be required.
 
 Regular linux system permissions should prevent an attacker from gaining root after they've exploited the frontend. It's up to the system administrator to make sure this is hard.
 
@@ -59,9 +61,15 @@ Regular linux system permissions should prevent an attacker from gaining root af
 
 The attacker may not need to go through layer 2 to get here, but they need to get here before they can get to the user data.
 
-The database user used to talk to the database does not have permissions to access user passwords or account history directly. Passwords are hashed and salted with a slow hashing function.
+The database user used to talk from the frontend to the database does not have permissions to access user passwords or account history directly. This requires database admin privileges.
 
-TODO: make sure that the database user can't just open a shell on the database server and do anything they want
+TODO: More research is needed to ensure that you can't use an unprivileged postgres user to gain a shell or escalate privileges within postgres.
+
+### Layer 4 - offline attacks on the leaked database
+
+Passwords are hashed and salted with a slow hashing function. In the event of a database leak, it would take attacker too long to guess many passwords. This gives the administrator time to react and make everyone reset their password.
+
+The email list can be abused by the attackers to send phishing attacks. This is up to the administrator to protect against. DKIM, SPF, PGP and pain-text-only emails can help with this.
 
 ## Attacking the private keys (asset 1)
 
