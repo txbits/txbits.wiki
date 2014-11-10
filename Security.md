@@ -25,7 +25,27 @@ In this document we are concerned with number 1 and 2 only. The rest is up whoev
 
 # Defending the user (attack vector 1)
 
-TODO: describe two factor auth, password policy, proper password reset mechanisms and session management, tls
+## Password policy
+
+We have a strong password policy and we encourage users to use a password manager to store their password instead of using an easy to remember password. We have no limit to the length or complexity of passwords.
+
+## Two factor auth
+
+Two factor auth is done using Goole authenticator (TOTP) for now. Later we might add SMS, email and other options. There is no mechanism for recovering a forgotten two factor auth code, but we will do something similar to gmail and wordperss where the user has to store a list of backup one time use codes.
+
+## Secure password reset
+
+Password reset does not circumvent two factor auth. We don't use "security questions" that other people can guess. We plan to offer the option to encrypt all emails to you using PGP so even password reset emails are secured with that.
+
+## Session management
+
+When a user resets their password, all of their sessions are logged out automatically. When a user is inactive for some amount of time, their session is destroyed. There are several edge cases in these sorts of systems and we hope to have covered all of them. Let us know if we are handling any of them wrong.
+
+## TLS
+
+We support TLS 1.0, 1.1, 1.2. We don't support SSLv3 or lower. We encourage everyone who runs a copy of txbits to also do that. This means that IE6 on Windows XP will not have any way to connect, but that's okay. If someone is using Windows XP to trade cryptocurrencies, we are doing them a favour by not allowing them to connect.
+
+We support and encourage perfect forward secrecy and elliptic curve based cipher-suites.
 
 # Defending the servers (attack vector 2)
 
