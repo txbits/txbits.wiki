@@ -51,7 +51,7 @@ We have no way to prevent developers from concatenating unsafe strings into SQL 
 
 We use Play, which has not been battle tested as extensively as some other web frameworks, so it's entirely possible that someone finds a remote code execution vulnerability in it, but I would still say the chances are low.
 
-### Layer 2 (optional) - root on the frontend
+### Layer 2 (optional) - root on the frontend server
 
 Some attacks on postgres may require root privileges on the frontend machine in order to craft raw packets. This is why this layer may or may not be required.
 
@@ -83,7 +83,15 @@ We expect this to be hard to do, but you never know... That's why we have layers
 
 ## Online attacks from the frontend (assets 1, 2 and 3)
 
-TODO: Write about this... This is the biggest exposure
+The most effective attack that can be done is for the attacker to get unprivileged access to a frontend server and replace the frontend with their own modified version. This reqiures only penetrating layer 1 and maybe 2. It gives them temporary access and we hope that they will be discovered within a reasonable amount of time. This kind of access gives them the ability to:
+
+* Steal passwords when users enter them
+* Make withdrawals on behalf of users
+* Change the destination addresses for withdrawals
+* Make trades on behalf of users
+* Read user account history
+
+We are working on limiting this exposure and soon these attacks will be applicable only for users who have logged in during the period of time when the frontend was compromised. We also plan to make it very difficult for an attacker to make a fake withdrawal. We plan to do that by having an out-of-band two factor verification initiated by the wallet.
 
 ## Attacks on *coind (asset 1)
 
