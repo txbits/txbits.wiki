@@ -61,9 +61,7 @@ Regular linux system permissions should prevent an attacker from gaining root af
 
 The attacker may not need to go through layer 2 to get here, but they need to get here before they can get to the user data.
 
-The database user used to talk from the frontend to the database does not have permissions to access user passwords or account history directly. This requires database admin privileges.
-
-TODO: More research is needed to ensure that you can't use an unprivileged postgres user to gain a shell or escalate privileges within postgres.
+The database user used to talk from the frontend to the database does not have permissions to access user passwords or account history directly. This requires database admin privileges. To get said privileges, an attacker must rely on a misconfiguration in postgres or an unpatched vulnerability.
 
 ### Layer 4 - offline attacks on the leaked database
 
