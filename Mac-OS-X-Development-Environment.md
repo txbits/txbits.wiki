@@ -22,7 +22,7 @@ The easiest way to install PostgreSQL is to download Postgres.app from http://po
 cd /Applications/Postgres.app/Contents/Versions/9.3/bin/
 ./createdb txbits_testnet
 ./psql txbits_testnet
-txbits_testnet=# CREATE USER "user" WITH PASSWORD 'password';
+txbits_testnet=# CREATE USER "user" WITH SUPERUSER PASSWORD 'password';
 txbits_testnet=# GRANT ALL PRIVILEGES ON DATABASE txbits_testnet TO "user";
 txbits_testnet=# CREATE DATABASE txbits_test;
 txbits_testnet=# GRANT ALL PRIVILEGES ON DATABASE txbits_test TO "user";
