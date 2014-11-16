@@ -14,7 +14,7 @@ Open Terminal and run
 sudo apt-get install postgresql
 sudo -u postgres createdb txbits_testnet
 sudo -u postgres psql txbits_testnet
-txbits_testnet=# CREATE USER "user" WITH PASSWORD 'password';
+txbits_testnet=# CREATE USER "user" WITH SUPERUSER PASSWORD 'password';
 txbits_testnet=# GRANT ALL PRIVILEGES ON DATABASE txbits_testnet TO "user";
 txbits_testnet=# CREATE DATABASE txbits_test;
 txbits_testnet=# GRANT ALL PRIVILEGES ON DATABASE txbits_test TO "user";
