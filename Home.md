@@ -1,8 +1,8 @@
 A work in progress... check back soon for more documentation.
 
-[Security](../wiki/Backups)
+[Security](../wiki/Security)
 
-[Backups](../wiki/Security)
+[Backups](../wiki/Backups)
 
 ## Development environment
 
