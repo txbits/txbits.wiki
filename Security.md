@@ -109,15 +109,15 @@ We expect this to be hard to do, but you never know... That's why we have layers
 
 ## Online attacks from the frontend (assets 1, 2 and 3)
 
-The most effective attack that can be done is for the attacker to get unprivileged access to a frontend server and replace the frontend with their own modified version. This reqiures only penetrating layer 1 and maybe 2. It gives them temporary access and we hope that they will be discovered within a reasonable amount of time. This kind of access gives them the ability to:
+The most effective attack that can be done is for the attacker to get unprivileged access to a frontend server and replace the frontend with their own modified version. This reqiures only penetrating layer 1 and maybe 2. It gives them temporary access and we hope that they will be discovered within a reasonable amount of time. This kind of access gives them the ability to do the following *only to currently logged in users*:
 
-* Steal passwords when users enter them
-* Make withdrawals on behalf of users
-* Change the destination addresses for withdrawals
+* Steal passwords
+* Request withdrawals on behalf of users (until we add extra security; read below)
+* Change the destination addresses for withdrawals (as long as users don't notice; read below)
 * Make trades on behalf of users
 * Read user account history
 
-We are working on limiting this exposure and soon these attacks will be applicable only for users who have logged in during the period of time when the frontend was compromised. We also plan to make it very difficult for an attacker to make a fake withdrawal. We plan to do that by having an out-of-band two factor verification initiated by the wallet.
+We are working on limiting this exposure and soon these attacks will be applicable only for users who have logged in during the period of time when the frontend was compromised. We also plan to make it very difficult for an attacker to make a fake withdrawal. We plan to do that by having an out-of-band two factor verification initiated by the wallet. Once we have that in place, an attacker will not be able to make a withdrawal if they control only the frontend server. They will need to control the front end as well as the email or wallet server.
 
 ## Attacks on *coind (asset 1)
 
