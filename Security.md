@@ -37,6 +37,12 @@ Two factor auth is done using Goole authenticator (TOTP) for now. Later we might
 
 Password reset does not circumvent two factor auth. We don't use "security questions" that other people can guess. We plan to offer the option to encrypt all emails to you using PGP so even password reset emails are secured with that.
 
+## Authentication security finite state machine
+
+The following finite state machine describes the different levels of security that the user can have depending on whether they use two factor auth and/or PGP.
+
+![Authentication security finite state machine](https://raw.githubusercontent.com/txbits/txbits/master/art/authfsm.png)
+
 ## Session management
 
 When a user resets their password, all of their sessions are logged out automatically. When a user is inactive for some amount of time, their session is destroyed. There are several edge cases in these sorts of systems and we hope to have covered all of them. Let us know if we are handling any of them wrong.
