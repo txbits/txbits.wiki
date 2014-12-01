@@ -109,7 +109,7 @@ We expect this to be hard to do, but you never know... That's why we have layers
 
 ## Online attacks from the frontend (assets 1, 2 and 3)
 
-The most effective attack that can be done is for the attacker to get unprivileged access to a frontend server and replace the frontend with their own modified version. This reqiures only penetrating layer 1 and maybe 2. It gives them temporary access and we hope that they will be discovered within a reasonable amount of time. This kind of access gives them the ability to do the following *only to currently logged in users*:
+The most effective attack that can be done is for the attacker to get unprivileged access to a frontend server and replace the frontend with their own modified version. This reqiures only penetrating layer 1 and maybe 2. It gives them temporary access and we hope that they will be discovered within a reasonable amount of time. This kind of access gives them the ability to do the following **only to currently logged in users**:
 
 * Steal passwords
 * Request withdrawals on behalf of users (until we add extra security; read below)
