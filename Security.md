@@ -21,7 +21,7 @@ There are a few main categories of attack vectors:
 5. Physical attack (if on a dedicated server in a colo)
 6. Attack through an administrator's work machine (malware, etc.)
 
-In this document we are concerned with number 1 and 2 only. The rest is up whoever is deploying the application and defenses will vary depending on specific circumstances.
+In this document we are concerned with number 1 and 2 only. The rest is up to whoever is deploying the application and defenses will vary depending on specific circumstances.
 
 # Defending the user (attack vector 1)
 
@@ -35,7 +35,7 @@ Two factor auth is done using Goole authenticator (TOTP) for now. Later we might
 
 ## Secure password reset
 
-Password reset does not circumvent two factor auth. We don't use "security questions" that other people can guess. We plan to offer the option to encrypt all emails to you using PGP so even password reset emails are secured with that.
+Password reset does not circumvent two factor auth. We don't use "security questions" that other people can guess. We offer the option to encrypt all emails to you using PGP so even password reset emails are secured with that.
 
 ## Authentication security finite state machine
 
@@ -112,12 +112,12 @@ We expect this to be hard to do, but you never know... That's why we have layers
 The most effective attack that can be done is for the attacker to get unprivileged access to a frontend server and replace the frontend with their own modified version. This reqiures only penetrating layer 1 and maybe 2. It gives them temporary access and we hope that they will be discovered within a reasonable amount of time. This kind of access gives them the ability to do the following **only to currently logged in users**:
 
 * Steal passwords
-* Request withdrawals on behalf of users (until we add extra security; read below)
-* Change the destination addresses for withdrawals (as long as users don't notice; read below)
+* Request withdrawals on behalf of users (that the users will receive an email to approve)
+* Change the destination addresses for withdrawals (which can be detected by users!)
 * Make trades on behalf of users
 * Read user account history
 
-We are working on limiting this exposure and soon these attacks will be applicable only for users who have logged in during the period of time when the frontend was compromised. We also plan to make it very difficult for an attacker to make a fake withdrawal. We plan to do that by having an out-of-band two factor verification initiated by the wallet. Once we have that in place, an attacker will not be able to make a withdrawal if they control only the frontend server. They will need to control the front end as well as the email or wallet server.
+We are in a very good position to defend such attacks because of our architecture. These attacks are applicable only for users who have logged in during the period of time when the frontend was compromised. We make it very difficult for an attacker to make a fake withdrawal. We have an out-of-band email based verification initiated by the wallet. An attacker is not be able to make a withdrawal if they control only the frontend server. They need to control the front end as well as the email, database or wallet server.
 
 ## Attacks on *coind (asset 1)
 
