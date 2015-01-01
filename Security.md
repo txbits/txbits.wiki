@@ -61,6 +61,8 @@ Let me draw you a picture of how the three main parts connect:
 
 ```
 |h4x0r/user| -> |frontend| -> |database| <- |wallet| -> *the clooouuud*
+                                 ^
+                        |user trust service|
 ```
 
 The arrows show the direction of network connections.
