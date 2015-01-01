@@ -72,6 +72,8 @@ The arrows show the direction of network connections.
 
 As you can see, the actual crypto coins are stored far away from the frontend so that an attacker would have to penetrate multiple levels of defense before they can reach the wallet.
 
+The user trust service is what sends emails that contain secrets that users have to provide to the frontend to authorize actions. For example, when a user requests to reset their password, the frontend doesn't see the password reset token. The user trust service generates and send it to the user. The frontend receives the token only when the user clicks on the link in the email. The same mechanism is used to secure withdrawals.
+
 We will look at how our defense works in terms of what it would take to get to our main assets. 
 
 ## Attacking the user database (assets 2 and 3)
