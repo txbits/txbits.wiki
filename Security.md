@@ -60,8 +60,8 @@ The security of the exchange consists of several layers.
 Let me draw you a picture of how the three main parts connect:
 
 ```
-|h4x0r/user| -> |frontend| -> |database| <- |wallet| -> *the clooouuud*
-                    |            ^               
+|h4x0r/user| -> |frontend| -> |database| <- |wallet| -> |bitcoind| -> *the clooouuud*
+                    |            ^               \----> |litecoind| -> *the clooouuud*
                     |            |               
                     |   |user trust service|     
                     |               |            
