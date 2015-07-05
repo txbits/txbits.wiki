@@ -9,7 +9,7 @@ xcode-select --install
 
 #### Install the JDK
 
-Oracle now provides binaries for Java 7 and 8 but Apple provided a binary distribution of Java 6, which I find to be more stable so download and install it from http://support.apple.com/downloads/DL1572/en_US/JavaForOSX2014-001.dmg
+Install it from http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html
 
 #### PostgreSQL
 
