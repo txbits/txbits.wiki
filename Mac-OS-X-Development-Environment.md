@@ -9,7 +9,7 @@ xcode-select --install
 
 #### Install the JDK
 
-Install it from http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html
+Install it from http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
 
 #### PostgreSQL
 
