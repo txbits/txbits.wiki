@@ -1,9 +1,9 @@
 #### Install the JDK
 
-IntelliJ recommends Oracle JDK for performance so we’ll use it for now, install it using the following
+Install Oracle JDK 8 using the following
 ```
 sudo add-apt-repository ppa:webupd8team/java
-sudo apt-get update && sudo apt-get install oracle-jdk7-installer
+sudo apt-get update && sudo apt-get install oracle-java8-installer
 ```
 Go through the installer screens, nothing to configure
 
