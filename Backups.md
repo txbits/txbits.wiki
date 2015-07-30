@@ -22,7 +22,7 @@ Private key backup needs to be done outside the TxBits software, but here are so
   tarsnap-keymgmt --outkeyfile /root/litecoin_writeonly.key -w ~/secret_place/litecoin_master.key
   ```
 
-  [1]  This doesn't reduce security significantly because the key should be protected by file system permissions.
+  [1]  Not having a passphrase doesn't reduce security significantly because the key should be protected by file system permissions.
 
 1. (optional) Configure your wallets to automatically create backups when new private keys are generated
 
