@@ -11,7 +11,8 @@ Go through the installer screens, nothing to configure
 
 Open Terminal and run
 ```
-sudo apt-get install postgresql
+sudo apt-get update
+sudo apt-get install postgresql postgresql-contrib
 sudo -u postgres createdb txbits_testnet
 sudo -u postgres psql txbits_testnet
 txbits_testnet=# CREATE USER "user" WITH SUPERUSER PASSWORD 'password';
